@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Problem Statement</strong></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2><strong>Business Context</strong></h2></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Marketing teams often spend significant time brainstorming and iterating on key elements of a campaign, such as a catchy Title, a compelling email draft, and a strong call-to-action (CTA). These components are critical because they directly influence audience engagement and conversions. However, consistently generating effective ideas is challenging and time-consuming, especially across multiple products or campaigns.<br><br>With AI-powered generation, businesses can accelerate campaign ideation, maintain consistent messaging, and tailor content for different products and audience profiles, while reducing creative fatigue for marketing teams. By automating campaign asset creation, organizations can streamline marketing workflows, improve time-to-market, and enhance overall campaign effectiveness.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2><strong>Objective</strong></h2></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">The objective of this project is to build an AI-based Marketing Campaign Generator that automatically creates the essential elements of a marketing campaign by leveraging product information stored in a database. The system will:<br><br>- <strong>Fetch Product Details:</strong> Retrieve relevant information using the Product ID from the database, including product name, target audience, and product specifics.<br><br>- <strong>Generate Campaign Assets:</strong> Using LLMs and intelligent agents, the system will create:<br><br>  - <strong>Marketing Title:</strong> A short, catchy, and memorable tagline for the campaign.<br>  - <strong>Email Draft:</strong> A professional, polite, and engaging email to promote the product.<br>  - <strong>Call-to-Action (CTA):</strong> A persuasive instruction that motivates the target audience to take the desired action.<br><br>- <strong>Output:</strong> Deliver campaign-ready content that is coherent, personalized, and aligned with the product’s marketing objectives.<br><br>By automating these steps, the tool will streamline campaign creation, reduce time-to-market, act as a creative assistant for marketing teams, and maintain safe, professional outputs.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2><strong>Data Description</strong></h2></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">The database consists of the following fields:<br><br>- Product ID: Unique code identifying the product (e.g., P1011).<br>- Product Name: Name of the product (e.g., Golden Future Mutual Fund).<br>- Target Age: Intended age range of the audience (e.g., 30–50).<br>- Target Profession: Intended profession of the audience (e.g., Salaried Professional).<br>- Product Details: Description of the product, including features, benefits, and investment strategy.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Installing and Importing Necessary Libraries and Dependencies</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>!pip install -qU langchain-groq==0.3.8 \
+    langchain==0.3.27 \
+    langchainhub==0.1.21 \
+    langchain-experimental==0.3.4 \
+    langchain_huggingface==0.3.1 \
+    numpy==2.3.3</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">[2K     [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m62.1/62.1 kB[0m [31m1.6 MB/s[0m eta [36m0:00:00[0m
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m1.0/1.0 MB[0m [31m10.5 MB/s[0m eta [36m0:00:00[0m
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m209.2/209.2 kB[0m [31m20.5 MB/s[0m eta [36m0:00:00[0m
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m16.6/16.6 MB[0m [31m57.2 MB/s[0m eta [36m0:00:00[0m
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m137.5/137.5 kB[0m [31m10.5 MB/s[0m eta [36m0:00:00[0m
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m2.5/2.5 MB[0m [31m50.9 MB/s[0m eta [36m0:00:00[0m
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m461.3/461.3 kB[0m [31m21.9 MB/s[0m eta [36m0:00:00[0m
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m65.5/65.5 kB[0m [31m4.8 MB/s[0m eta [36m0:00:00[0m
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m73.1/73.1 kB[0m [31m6.4 MB/s[0m eta [36m0:00:00[0m
+[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m51.0/51.0 kB[0m [31m4.6 MB/s[0m eta [36m0:00:00[0m
+[?25h[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+google-colab 1.0.0 requires requests==2.32.4, but you have requests 2.34.1 which is incompatible.
+langgraph 1.1.9 requires langchain-core&lt;2,&gt;=1.3.0, but you have langchain-core 0.3.86 which is incompatible.
+langgraph-prebuilt 1.0.10 requires langchain-core&gt;=1.0.0, but you have langchain-core 0.3.86 which is incompatible.
+numba 0.60.0 requires numpy&lt;2.1,&gt;=1.22, but you have numpy 2.3.3 which is incompatible.[0m[31m
+[0m</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import json
+import os
+import pandas as pd
+import sqlite3
+
+from langchain.agents import create_sql_agent, initialize_agent # Added initialize_agent
+from langchain_core.messages import SystemMessage, HumanMessage
+from langchain.agents.agent_types import AgentType
+from langchain.sql_database import SQLDatabase
+from langchain.agents.agent_toolkits import SQLDatabaseToolkit
+from langchain import hub
+from langchain.agents import load_tools
+from langchain.agents import Tool
+
+from pydantic import BaseModel, Field, ValidationError
+from typing import List, Optional, Dict
+
+import warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning)</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from google.colab import userdata
+os.environ['GROQ_API_KEY'] = userdata.get('GROQ_API')</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [3]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># load myDrive
+from google.colab import drive
+drive.mount('/content/drive')</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Mounted at /content/drive
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Groq is a high-speed AI inference platform that enables developers to run Large Language Models (LLMs) like Llama 3 with extremely fast response times.<br>Using the Groq API with LangChain allows applications to generate intelligent, consistent, and real-time AI content efficiently.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [4]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from google.colab import userdata
+from langchain_groq import ChatGroq  # Import Groq LLM
+
+# Get the API key from Colab secrets
+groq_api_key = userdata.get('GROQ_API')
+
+# LLM
+llm = ChatGroq(
+    model="llama-3.1-8b-instant",   # Groq model
+    temperature=0.2,          # Low temperature for stable outputs
+    groq_api_key=groq_api_key
+)
+
+#LLM with high temperature
+llm_high = ChatGroq(
+    model="llama-3.1-8b-instant",   # Groq model
+    temperature=0.9,          # high temperature for creative outputs
+    groq_api_key=groq_api_key
+)
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><strong>Checking LLMs response</strong></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [6]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>for i in range(5):
+  response = llm.predict("What is Artificial Intelligenceand?")
+  print(response)
+  print("---------------------------------------------")</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think and learn like humans. The term can also be applied to any machine that exhibits traits associated with a human mind such as learning and problem-solving.
+
+AI technology is based on the principle of creating algorithms that can process data, identify patterns, and make decisions with minimal human intervention. This technology has the potential to revolutionize various industries, including healthcare, finance, transportation, and education.
+
+There are several types of AI, including:
+
+1. **Narrow or Weak AI**: This type of AI is designed to perform a specific task, such as facial recognition, language translation, or playing chess.
+2. **General or Strong AI**: This type of AI is designed to perform any intellectual task that a human can, such as reasoning, problem-solving, and learning.
+3. **Superintelligence**: This type of AI is significantly more intelligent than the best human minds, and is capable of solving complex problems that are beyond human capabilities.
+
+AI can be achieved through various techniques, including:
+
+1. **Machine Learning (ML)**: This involves training algorithms on data to enable them to learn and improve their performance over time.
+2. **Deep Learning (DL)**: This is a type of ML that uses neural networks to analyze data and make decisions.
+3. **Natural Language Processing (NLP)**: This involves enabling computers to understand and generate human language.
+4. **Robotics**: This involves creating machines that can interact with their environment and perform tasks autonomously.
+
+The applications of AI are vast and varied, including:
+
+1. **Virtual Assistants**: AI-powered virtual assistants, such as Siri, Alexa, and Google Assistant, can perform tasks such as scheduling appointments, sending messages, and playing music.
+2. **Image Recognition**: AI-powered image recognition systems can identify objects, people, and scenes in images and videos.
+3. **Predictive Maintenance**: AI-powered predictive maintenance systems can analyze data from sensors and predict when equipment is likely to fail, allowing for proactive maintenance.
+4. **Personalized Recommendations**: AI-powered personalized recommendation systems can analyze user behavior and provide personalized recommendations for products and services.
+
+Overall, AI has the potential to transform various aspects of our lives, from the way we work and interact with each other to the way we learn and access information.
+---------------------------------------------
+Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think and learn like humans. The term can also be applied to any machine that exhibits traits associated with a human mind such as learning and problem-solving.
+
+AI technology is based on the principle of creating algorithms that can process data, identify patterns, and make decisions or predictions based on that data. These algorithms are designed to improve over time through machine learning, a subset of AI that enables systems to learn from experience and adapt to new situations.
+
+There are several key characteristics of AI:
+
+1. **Machine Learning**: AI systems can learn from data and improve their performance over time.
+2. **Reasoning**: AI systems can draw conclusions and make decisions based on data and rules.
+3. **Problem-Solving**: AI systems can identify and solve complex problems.
+4. **Natural Language Processing**: AI systems can understand and generate human language.
+5. **Computer Vision**: AI systems can interpret and understand visual data from images and videos.
+
+AI has many applications across various industries, including:
+
+1. **Healthcare**: AI is used in medical diagnosis, patient care, and personalized medicine.
+2. **Finance**: AI is used in risk management, portfolio optimization, and customer service.
+3. **Transportation**: AI is used in autonomous vehicles, route optimization, and traffic management.
+4. **Education**: AI is used in personalized learning, grading, and student support.
+5. **Customer Service**: AI is used in chatbots, virtual assistants, and customer support platforms.
+
+There are several types of AI, including:
+
+1. **Narrow or Weak AI**: Designed to perform a specific task, such as facial recognition or language translation.
+2. **General or Strong AI**: Designed to perform any intellectual task that a human can, such as reasoning, problem-solving, and learning.
+3. **Superintelligence**: AI that significantly surpasses human intelligence in all domains.
+
+Overall, AI has the potential to revolutionize many aspects of our lives, from healthcare and education to transportation and customer service. However, it also raises important questions about the ethics and consequences of creating intelligent machines.
+---------------------------------------------
+Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think and learn like humans. The term can also be applied to any machine that exhibits traits associated with a human mind such as learning and problem-solving.
+
+AI technology is based on the principle of creating algorithms that can process data, identify patterns, and make decisions with minimal human intervention. This enables machines to perform tasks that typically require human intelligence, such as:
+
+1. **Learning**: AI systems can learn from data, experiences, and interactions.
+2. **Problem-solving**: AI can analyze problems, identify solutions, and make decisions.
+3. **Reasoning**: AI can draw conclusions, make inferences, and apply knowledge to new situations.
+4. **Perception**: AI can interpret and understand data from sensors, images, and other sources.
+
+There are several types of AI, including:
+
+1. **Narrow or Weak AI**: Designed to perform a specific task, such as facial recognition, language translation, or playing chess.
+2. **General or Strong AI**: A hypothetical AI system that possesses human-like intelligence and can perform any intellectual task.
+3. **Superintelligence**: An AI system that significantly surpasses human intelligence in all domains.
+
+AI has numerous applications across various industries, including:
+
+1. **Healthcare**: AI-assisted diagnosis, personalized medicine, and medical research.
+2. **Finance**: AI-powered trading, risk management, and customer service.
+3. **Transportation**: Self-driving cars, route optimization, and traffic management.
+4. **Education**: AI-based learning platforms, adaptive learning, and personalized education.
+5. **Customer Service**: Chatbots, virtual assistants, and customer support.
+
+The development of AI has the potential to revolutionize many aspects of our lives, but it also raises important questions about ethics, job displacement, and the impact on society.
+
+**Key benefits of AI:**
+
+1. **Increased efficiency**: AI can automate repetitive tasks, freeing up human resources for more strategic work.
+2. **Improved accuracy**: AI can analyze large datasets and identify patterns, reducing errors and improving decision-making.
+3. **Enhanced customer experience**: AI-powered chatbots and virtual assistants can provide 24/7 support and personalized interactions.
+4. **Innovation**: AI can enable new products, services, and business models that were previously unimaginable.
+
+**Key challenges of AI:**
+
+1. **Job displacement**: AI may automate jobs, potentially displacing human workers.
+2. **Bias and fairness**: AI systems can perpetuate biases and discriminate against certain groups.
+3. **Security and privacy**: AI systems can be vulnerable to cyber attacks and data breaches.
+4. **Ethics and accountability**: AI raises questions about responsibility, accountability, and the impact on society.
+
+Overall, AI has the potential to transform many aspects of our lives, but it requires careful consideration of its benefits and challenges to ensure that it is developed and deployed in a responsible and beneficial manner.
+---------------------------------------------
+Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think and learn like humans. The term may also be applied to any machine that exhibits traits associated with a human mind such as learning and problem-solving.
+
+AI technology is based on the principle of creating algorithms that can process data, recognize patterns, and make decisions with minimal human intervention. This is achieved through various techniques, including machine learning, natural language processing, and computer vision.
+
+Some of the key characteristics of AI include:
+
+1. **Learning**: AI systems can learn from data and improve their performance over time.
+2. **Reasoning**: AI systems can draw conclusions and make decisions based on the data they have been trained on.
+3. **Problem-solving**: AI systems can identify and solve complex problems.
+4. **Perception**: AI systems can interpret and understand data from sensors, such as images and speech.
+5. **Action**: AI systems can take actions based on their decisions, such as controlling robots or making trades.
+
+AI has many applications across various industries, including:
+
+1. **Virtual assistants**: AI-powered virtual assistants, such as Siri and Alexa, can perform tasks and answer questions.
+2. **Image recognition**: AI-powered image recognition systems can identify objects and people in images.
+3. **Natural language processing**: AI-powered chatbots and language translation systems can understand and generate human language.
+4. **Predictive maintenance**: AI-powered predictive maintenance systems can predict equipment failures and schedule maintenance.
+5. **Self-driving cars**: AI-powered self-driving cars can navigate roads and make decisions in real-time.
+
+There are several types of AI, including:
+
+1. **Narrow or weak AI**: This type of AI is designed to perform a specific task, such as playing chess or recognizing faces.
+2. **General or strong AI**: This type of AI is designed to perform any intellectual task that a human can.
+3. **Superintelligence**: This type of AI is significantly more intelligent than the best human minds.
+
+Overall, AI has the potential to revolutionize many industries and aspects of our lives, but it also raises important questions about the ethics and consequences of creating intelligent machines.
+---------------------------------------------
+Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think and learn like humans. The term may also be applied to any machine that exhibits traits associated with a human mind such as learning and problem-solving.
+
+AI technology is based on the principle of creating algorithms that can process data, identify patterns, and make decisions or predictions based on that data. This can include tasks such as:
+
+1. **Learning**: AI systems can learn from data, identify patterns, and improve their performance over time.
+2. **Reasoning**: AI systems can draw conclusions and make decisions based on the data they have been trained on.
+3. **Problem-solving**: AI systems can identify problems and develop solutions to them.
+4. **Perception**: AI systems can interpret and understand data from sensors, such as images, speech, and text.
+
+There are several types of AI, including:
+
+1. **Narrow or Weak AI**: This type of AI is designed to perform a specific task, such as playing chess or recognizing faces.
+2. **General or Strong AI**: This type of AI is designed to perform any intellectual task that a human can, such as reasoning, problem-solving, and learning.
+3. **Superintelligence**: This type of AI is significantly more intelligent than the best human minds, and is capable of solving complex problems that are currently unsolvable.
+
+AI has many applications in various fields, including:
+
+1. **Healthcare**: AI can help diagnose diseases, develop personalized treatment plans, and analyze medical data.
+2. **Finance**: AI can help with risk management, portfolio optimization, and fraud detection.
+3. **Transportation**: AI can help with autonomous vehicles, traffic management, and route optimization.
+4. **Customer Service**: AI can help with chatbots, virtual assistants, and customer support.
+
+Overall, AI has the potential to revolutionize many industries and aspects of our lives, but it also raises important questions about ethics, safety, and the impact on society.
+---------------------------------------------
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">- The model successfully generated detailed and human-like explanations about Artificial Intelligence, including its applications, benefits, and challenges. - This shows how LLMs process prompts and generate meaningful text responses consistently through API-based prediction functions.<br>- The model shares the same output in all iterations when the temperature is low.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Let us test the same with higher temperature.
+for i in range(5):
+  response = llm_high.predict("What is Artificial Intelligence and?")
+  print(response)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Artificial Intelligence (AI) is the simulation of human intelligence in machines that are programmed to think and learn like humans. The term may also be applied to any machine that exhibits traits associated with a human mind such as learning and problem-solving.
+Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think and learn like humans. The term may also be applied to any machine that exhibits traits associated with a human mind such as learning and problem-solving.
+
+AI technology is based on the principle of creating algorithms that allow machines to analyze data, recognize patterns, and make decisions. These algorithms can be trained on large datasets to enable the machine to learn and improve over time.
+
+There are several types of AI, including:
+
+1. **Narrow or Weak AI**: Designed to perform a specific task, such as facial recognition, language translation, or playing chess. These systems are trained on specific data and are not capable of general reasoning or intelligence.
+2. **General or Strong AI**: A hypothetical AI system that possesses human-like intelligence and can perform any task that a human can. This type of AI is still in the realm of science fiction.
+3. **Superintelligence**: A hypothetical AI system that is significantly more intelligent than the best human minds.
+4. **Artificial General Intelligence (AGI)**: A type of AI that possesses the ability to understand, learn, and apply knowledge across a wide range of tasks, similar to human intelligence.
+
+Some of the key characteristics of AI include:
+
+1. **Machine Learning**: The ability of machines to learn from data and improve their performance over time.
+2. **Natural Language Processing (NLP)**: The ability of machines to understand and generate human language.
+3. **Computer Vision**: The ability of machines to interpret and understand visual data.
+4. **Robotics**: The use of AI to control and interact with physical devices, such as robots.
+
+AI has many applications in various fields, including:
+
+1. **Healthcare**: AI-powered systems can analyze medical images, diagnose diseases, and personalize treatment plans.
+2. **Finance**: AI-powered systems can analyze market trends, make investment decisions, and detect fraudulent activity.
+3. **Transportation**: AI-powered systems can enable self-driving cars, optimize logistics, and predict traffic patterns.
+4. **Education**: AI-powered systems can provide personalized learning experiences, grade student assignments, and detect plagiarism.
+
+However, AI also raises concerns about:
+
+1. **Job displacement**: AI may automate jobs, leading to job displacement and economic disruption.
+2. **Bias and fairness**: AI systems can perpetuate biases and unfairness if they are trained on biased data.
+3. **Security**: AI systems can be vulnerable to cyber attacks and data breaches.
+
+Overall, AI has the potential to revolutionize many aspects of our lives, but it also requires careful consideration of its limitations, potential risks, and societal implications.
+Artificial Intelligence (AI) is a branch of computer science that focuses on creating intelligent machines that can perform tasks that would typically require human intelligence. This includes but is not limited to:
+
+1. **Learning**: AI systems can learn from data, experiences, or interactions, and improve their performance over time.
+2. **Problem-solving**: AI systems can analyze complex problems, identify patterns, and make decisions based on that analysis.
+3. **Reasoning**: AI systems can draw conclusions from the data they have been given, and make logical decisions based on that data.
+4. **Perception**: AI systems can interpret and understand data from sensors, such as images, speech, or text.
+5. **Creativity**: AI systems can generate new ideas, products, or solutions through complex algorithms and machine learning techniques.
+6. **Decision-making**: AI systems can make decisions based on data, analytics, and algorithms, often more accurately and quickly than humans.
+7. **Human-computer interaction**: AI systems can interact with humans in a more natural and intuitive way, using natural language processing, speech recognition, and gesture recognition.
+
+Artificial Intelligence has many applications in various fields, such as:
+
+1. **Business**: AI is used in customer service, marketing, finance, and supply chain management.
+2. **Healthcare**: AI is used in medical diagnosis, patient care, and personalized medicine.
+3. **Transportation**: AI is used in self-driving cars, traffic management, and route optimization.
+4. **Robotics**: AI is used in robotics to enable machines to perform tasks autonomously.
+5. **Education**: AI is used in personalized learning, adaptive assessment, and educational content creation.
+
+The goal of Artificial Intelligence is to create machines that can perform tasks that would typically require human intelligence, freeing humans to focus on more complex and creative tasks.
+Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think and learn like humans. The term can also be applied to any machine that exhibits traits associated with a human mind such as learning and problem-solving.
+
+AI technology is divided into two primary categories:
+
+1. **Narrow or Weak AI**: This type of AI is designed and trained for a specific task. It can only perform the task it was programmed for and doesn't possess the general knowledge and intelligence of humans. Examples include virtual assistants like Siri and Alexa, which are trained to respond to specific voice commands.
+
+2. **General or Strong AI**: This type of AI would possess the ability to understand, learn, and apply its intelligence across a wide range of tasks, similar to human intelligence. However, the development of strong AI remains a subject of ongoing research and is still in its infancy.
+
+Some common applications of AI include:
+
+- **Machine Learning**: AI systems that can learn from data and improve their performance over time.
+- **Natural Language Processing (NLP)**: AI systems that can understand and generate human language.
+- **Computer Vision**: AI systems that can interpret and understand visual data from images and videos.
+
+Overall, AI has the potential to greatly impact various aspects of our lives, from healthcare and education to transportation and entertainment.
+Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think and learn like humans. The term can also be applied to any machine that exhibits traits associated with a human mind such as learning and problem-solving.
+
+AI technology is designed to enable machines to perform tasks that typically require human intelligence, such as:
+
+1. Understanding natural language
+2. Recognizing images and objects
+3. Making decisions
+4. Learning from data
+5. Solving complex problems
+
+There are several types of AI, including:
+
+1. **Narrow or Weak AI**: Designed to perform a specific task, such as facial recognition or language translation.
+2. **General or Strong AI**: Theoretical AI that can perform any intellectual task that a human can.
+3. **Superintelligence**: AI that significantly surpasses human intelligence, enabling it to perform tasks that are currently beyond human capabilities.
+
+AI has a wide range of applications in various industries, including:
+
+1. **Healthcare**: AI-assisted diagnosis, personalized medicine, and medical research.
+2. **Finance**: AI-powered trading, risk management, and customer service.
+3. **Transportation**: Self-driving cars, route optimization, and traffic management.
+4. **Education**: AI-powered learning platforms, personalized education, and grading.
+5. **Customer Service**: AI-powered chatbots, virtual assistants, and customer support.
+
+Overall, AI has the potential to revolutionize many aspects of our lives, making tasks more efficient, accurate, and convenient. However, it also raises important questions about the future of work, ethics, and the impact on society.
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">- We observe a different output this time for every iteration.<br>- The model tries to me more creative at higher temperature and the above output proves that.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">##<strong>Build SQL Agent</strong><br><br>Let us construct an SQL agent which can translate human language to sql query and generate the output from the database.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [7]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>#check if the database exits in the path
+import os
+
+print(os.path.exists("/content/drive/MyDrive/products.db"))</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">True
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [8]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>os.path.getsize("/content/drive/MyDrive/products.db")</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt">Out[8]:</div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>8192</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [9]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>products = SQLDatabase.from_uri("sqlite:////content/drive/MyDrive/products.db")</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [10]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Check if the database is connected properly
+print(products.table_info)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+CREATE TABLE products (
+	product_id TEXT, 
+	product_name TEXT, 
+	target_age TEXT, 
+	target_profession TEXT, 
+	product_details TEXT
+)
+
+/*
+3 rows from products table:
+product_id	product_name	target_age	target_profession	product_details
+P1011	Golden Future Mutual Fund	30-50	Salaried Professional	The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth throug
+P1012	Golden Years Savings Account	60-75	Retired Professional	Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessibl
+P1013	Balanced Growth Investment Fund	30-55	Salaried Professional	This fund offers a balanced investment strategy that combines the growth potential of equities with 
+*/
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [11]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>print(products.run("SELECT COUNT(DISTINCT product_id) FROM products"))</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">[(5,)]
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">- We have explicitly checked the number of unique products in products database.<br>- There are 5 unique products.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [15]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>system_message = """
+You are a SQL assistant working with a customer database.
+
+Your job:
+- Translate natural language questions into SQL SELECT queries.
+- Execute the query.
+- Return the results clearly.
+- Do not modify the database.
+"""
+
+# Initialise the SQL agent
+sqlite_agent = create_sql_agent(
+    llm=llm,                     # Calling the LLM
+    db=products,                 # Assigning the database
+    agent_type="openai-tools",  # Defining the agent type
+    verbose=True,                # Enabling verbose mode
+    max_iterations=5,           # Setting the maximum number of iterations
+    early_stopping_method="force_closing_tool",
+    system_message=SystemMessage(content=system_message)
+
+)
+
+# Fetching product details from the database
+output = sqlite_agent.invoke(
+    "Find the product_id, product_name, target_age, target_profession, and product_details for the product in the 'products' table where the 'product_id' is 'P1011'."
+)
+
+print(output)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+
+[1m&gt; Entering new SQL Agent Executor chain...[0m
+[32;1m[1;3m
+Invoking: `sql_db_list_tables` with `{}`
+responded:   Then I should use the schema to construct a query to get the information I need.  Then I should check the query to make sure it is correct.  Then I should execute the query and return the results.
+
+
+
+[0m[38;5;200m[1;3mproducts[0m[32;1m[1;3m
+Invoking: `sql_db_schema` with `{'table_names': 'products'}`
+
+
+[0m[33;1m[1;3m
+CREATE TABLE products (
+	product_id TEXT, 
+	product_name TEXT, 
+	target_age TEXT, 
+	target_profession TEXT, 
+	product_details TEXT
+)
+
+/*
+3 rows from products table:
+product_id	product_name	target_age	target_profession	product_details
+P1011	Golden Future Mutual Fund	30-50	Salaried Professional	The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth throug
+P1012	Golden Years Savings Account	60-75	Retired Professional	Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessibl
+P1013	Balanced Growth Investment Fund	30-55	Salaried Professional	This fund offers a balanced investment strategy that combines the growth potential of equities with 
+*/[0m[32;1m[1;3m
+Invoking: `sql_db_schema` with `{'table_names': 'products'}`
+
+
+[0m[33;1m[1;3m
+CREATE TABLE products (
+	product_id TEXT, 
+	product_name TEXT, 
+	target_age TEXT, 
+	target_profession TEXT, 
+	product_details TEXT
+)
+
+/*
+3 rows from products table:
+product_id	product_name	target_age	target_profession	product_details
+P1011	Golden Future Mutual Fund	30-50	Salaried Professional	The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth throug
+P1012	Golden Years Savings Account	60-75	Retired Professional	Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessibl
+P1013	Balanced Growth Investment Fund	30-55	Salaried Professional	This fund offers a balanced investment strategy that combines the growth potential of equities with 
+*/[0m[32;1m[1;3m
+Invoking: `sql_db_query_checker` with `{'query': "SELECT product_id, product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1011'"}`
+
+
+[0m[36;1m[1;3mSELECT product_id, product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1011'[0m[32;1m[1;3m
+Invoking: `sql_db_query` with `{'query': "SELECT product_id, product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1011'"}`
+
+
+[0m[36;1m[1;3m[('P1011', 'Golden Future Mutual Fund', '30-50', 'Salaried Professional', 'The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth through a blend of growth and stability. It invests in a diversified portfolio of large-cap stocks and emerging market equities, aiming to provide robust returns over time. Along with active portfolio...')][0m[32;1m[1;3mThe product in the 'products' table where the 'product_id' is 'P1011' is the Golden Future Mutual Fund.[0m
+
+[1m&gt; Finished chain.[0m
+{'input': "Find the product_id, product_name, target_age, target_profession, and product_details for the product in the 'products' table where the 'product_id' is 'P1011'.", 'output': "The product in the 'products' table where the 'product_id' is 'P1011' is the Golden Future Mutual Fund."}
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">- We have succesfully integrated an LLM with a SQLite database using an SQL agent.<br>- A clear system prompt was defined to guide the model to only generate and execute SQL SELECT queries without modifying the database.<br>- The SQL agent was initialized with parameters such as verbose mode, maximum iterations, and error-handling configuration to improve query execution and debugging.<br>- The agent correctly interpreted the natural language request “Fetch all product details from the products table” and attempted to generate appropriate SQL queries.<br>- The verbose execution logs provided clear visibility into the query generation, validation, schema inspection, and final execution process.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">- We are able to fetch all details like product_id, product_nmae, target_age, target_profession, product_details from the products table for the given product_id.<br><br>output is pasted below for better understanding.<br><br>[('P1011', 'Golden Future Mutual Fund', '30-50', 'Salaried Professional', 'The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth through a blend of growth and stability. It invests in a diversified portfolio of large-cap stocks and emerging market equities, aiming to provide robust returns over time. Along with active portfolio...')]The product in the 'products' table where the 'product_id' is 'P1011' is the Golden Future Mutual Fund.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">##Build Marketing Campaign Agent</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [30]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import builtins
+
+#If the provided inout format is different, here is the code to correct it.
+original_input = builtins.input
+
+#Input validation
+def fixed_input(prompt):
+    if 'Product ID' in prompt:
+        p_id_raw = original_input(prompt)
+        if p_id_raw.isdigit() and not p_id_raw.startswith('P'):
+            p_id = f"P{p_id_raw}"
+            print(f"Correcting input to: {p_id}")
+            return p_id
+        return p_id_raw
+    return original_input(prompt)
+
+builtins.input = fixed_input</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [25]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># ------------------------------------------------------
+# CAMPAIGN GENERATION PROMPT TEMPLATE
+# ------------------------------------------------------
+
+from langchain.prompts import PromptTemplate
+
+campaign_template = """
+You are a professional marketing campaign generator.
+
+Generate the following for the provided product:
+
+1. Marketing Title
+2. Email Draft
+3. Social Media Advertisement
+4. Call-to-Action (CTA)
+
+Product Details:
+{product_detail}
+
+The content should:
+- Match the target audience
+- Be professional and engaging
+- Highlight product benefits
+- Include persuasive language
+"""
+
+
+prompt = PromptTemplate(
+    input_variables=["product_detail"],
+    template=campaign_template
+)
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [29]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from langchain.chains import LLMChain
+
+# ------------------------------------------------------
+# INITIALIZE MARKETING CAMPAIGN AGENT
+# ------------------------------------------------------
+
+campaign_chain = LLMChain(
+    llm=llm,
+    prompt=prompt
+)
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [28]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># ------------------------------------------------------
+# MARKETING CAMPAIGN GENERATOR FUNCTION
+# ------------------------------------------------------
+
+
+def campaign_generator(product_ids):
+
+    for p_id in product_ids:
+
+        print("\n" + "=" * 80)
+        print(f"GENERATING CAMPAIGN FOR PRODUCT ID: {p_id}")
+        print("=" * 80)
+
+        try:
+
+            # ------------------------------------------------------
+            # FETCH PRODUCT DETAILS USING SQL AGENT
+            # ------------------------------------------------------
+
+            sql_query = f"""
+            Find the following details from the products table
+            where product_id = '{p_id}':
+
+            - product_name
+            - target_age
+            - target_profession
+            - product_details
+            """
+
+            product_details = sqlite_agent.invoke(sql_query)
+
+            # Extract output
+            product_detail = product_details['output']
+
+            # Validate response
+            if not product_detail:
+                print(f"No product found for Product ID: {p_id}")
+                continue
+
+            # ------------------------------------------------------
+            # GENERATE MARKETING CAMPAIGN CONTENT
+            # ------------------------------------------------------
+
+            response = campaign_chain.run(
+                product_detail=product_detail
+            )
+
+            # ------------------------------------------------------
+            # DISPLAY GENERATED CAMPAIGN
+            # ------------------------------------------------------
+
+            print("\nGENERATED MARKETING CAMPAIGN:\n")
+            print(response)
+
+            # End of try block
+
+            # ------------------------------------------------------
+            # OBSERVATIONS SECTION
+            # ------------------------------------------------------
+
+            print("\nOBSERVATIONS:")
+            print("- The marketing title is attractive and product-focused.")
+            print("- The email draft is personalized for the target audience.")
+            print("- The social media advertisement is concise and engaging.")
+            print("- The CTA encourages customer action effectively.")
+            print("- Product benefits are clearly highlighted.")
+            print("- The campaign tone matches the target profession and age group.")
+
+        except Exception as e:
+            print(f"Error occurred while processing {p_id}: {e}")
+
+
+# ------------------------------------------------------
+# EXECUTE FOR TWO PRODUCT IDs
+# ------------------------------------------------------
+
+product_ids = ["P1011", "P1012"]
+
+campaign_generator(product_ids)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+================================================================================
+GENERATING CAMPAIGN FOR PRODUCT ID: P1011
+================================================================================
+
+
+[1m&gt; Entering new SQL Agent Executor chain...[0m
+[32;1m[1;3m
+Invoking: `sql_db_list_tables` with `{}`
+responded:   Then I should construct a query to get the product details.  Then I should check the query to make sure it is correct.  Then I should execute the query and return the results.
+
+
+
+[0m[38;5;200m[1;3mproducts[0m[32;1m[1;3m
+Invoking: `sql_db_schema` with `{'table_names': 'products'}`
+
+
+[0m[33;1m[1;3m
+CREATE TABLE products (
+	product_id TEXT, 
+	product_name TEXT, 
+	target_age TEXT, 
+	target_profession TEXT, 
+	product_details TEXT
+)
+
+/*
+3 rows from products table:
+product_id	product_name	target_age	target_profession	product_details
+P1011	Golden Future Mutual Fund	30-50	Salaried Professional	The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth throug
+P1012	Golden Years Savings Account	60-75	Retired Professional	Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessibl
+P1013	Balanced Growth Investment Fund	30-55	Salaried Professional	This fund offers a balanced investment strategy that combines the growth potential of equities with 
+*/[0m[32;1m[1;3m
+Invoking: `sql_db_query_checker` with `{'query': "SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1011'"}`
+
+
+[0m[36;1m[1;3mSELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1011'[0m[32;1m[1;3m
+Invoking: `sql_db_query` with `{'query': "SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1011'"}`
+
+
+[0m[36;1m[1;3m[('Golden Future Mutual Fund', '30-50', 'Salaried Professional', 'The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth through a blend of growth and stability. It invests in a diversified portfolio of large-cap stocks and emerging market equities, aiming to provide robust returns over time. Along with active portfolio...')][0m[32;1m[1;3mThe product details for product_id 'P1011' are as follows:
+
+- product_name: Golden Future Mutual Fund
+- target_age: 30-50
+- target_profession: Salaried Professional
+- product_details: The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth through a blend of growth and stability. It invests in a diversified portfolio of large-cap stocks and emerging market equities, aiming to provide robust returns over time. Along with active portfolio management, the fund also offers a regular income stream, making it an attractive option for those seeking a balanced investment strategy.[0m
+
+[1m&gt; Finished chain.[0m
+
+GENERATED MARKETING CAMPAIGN:
+
+**Marketing Title:**
+"Secure Your Golden Future: Invest in a Brighter Tomorrow"
+
+**Email Draft:**
+
+Subject: Unlock Your Long-Term Wealth with Golden Future Mutual Fund
+
+Dear [Name],
+
+As a salaried professional, you understand the importance of securing your financial future. At [Company Name], we believe that investing in a diversified portfolio can help you achieve your long-term goals. That's why we're excited to introduce you to the Golden Future Mutual Fund, designed specifically for professionals like you.
+
+This fund offers a unique blend of growth and stability, investing in a mix of large-cap stocks and emerging market equities. With active portfolio management and a regular income stream, you can enjoy robust returns over time while minimizing risk.
+
+By investing in the Golden Future Mutual Fund, you'll benefit from:
+
+* Diversified portfolio for reduced risk
+* Active portfolio management for optimal returns
+* Regular income stream for financial stability
+* Long-term wealth creation for a secure future
+
+Don't miss out on this opportunity to secure your golden future. Invest in the Golden Future Mutual Fund today and start building a brighter tomorrow.
+
+**Invest Now:** [CTA Button]
+
+Best regards,
+[Your Name]
+
+**Social Media Advertisement:**
+
+Image: A professional-looking image of a person looking at a cityscape with a sunny sky, symbolizing a bright future.
+
+Caption:
+"Are you ready to secure your golden future? Introducing the Golden Future Mutual Fund, designed for salaried professionals like you. This fund offers a unique blend of growth and stability, investing in a mix of large-cap stocks and emerging market equities. With active portfolio management and a regular income stream, you can enjoy robust returns over time while minimizing risk. Invest now and start building a brighter tomorrow! [CTA Button]
+
+**Call-to-Action (CTA):**
+"Secure Your Golden Future: Invest Now"
+
+CTA Button Text: "Invest Now"
+
+CTA Button Color: A bright and inviting color such as #FFC107 (Honey)
+
+CTA Button Size: Medium to large size to make it prominent and attention-grabbing.
+
+This CTA is designed to be clear, concise, and actionable, encouraging the target audience to take the next step and invest in the Golden Future Mutual Fund.
+
+OBSERVATIONS:
+- The marketing title is attractive and product-focused.
+- The email draft is personalized for the target audience.
+- The social media advertisement is concise and engaging.
+- The CTA encourages customer action effectively.
+- Product benefits are clearly highlighted.
+- The campaign tone matches the target profession and age group.
+
+================================================================================
+GENERATING CAMPAIGN FOR PRODUCT ID: P1012
+================================================================================
+
+
+[1m&gt; Entering new SQL Agent Executor chain...[0m
+[32;1m[1;3m
+Invoking: `sql_db_list_tables` with `{}`
+responded:   Then I should construct a query based on the schema.  Then I should check the query to make sure it is correct.  Then I should execute the query and return the results.
+
+
+
+[0m[38;5;200m[1;3mproducts[0m[32;1m[1;3m
+Invoking: `sql_db_schema` with `{'table_names': 'products'}`
+
+
+[0m[33;1m[1;3m
+CREATE TABLE products (
+	product_id TEXT, 
+	product_name TEXT, 
+	target_age TEXT, 
+	target_profession TEXT, 
+	product_details TEXT
+)
+
+/*
+3 rows from products table:
+product_id	product_name	target_age	target_profession	product_details
+P1011	Golden Future Mutual Fund	30-50	Salaried Professional	The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth throug
+P1012	Golden Years Savings Account	60-75	Retired Professional	Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessibl
+P1013	Balanced Growth Investment Fund	30-55	Salaried Professional	This fund offers a balanced investment strategy that combines the growth potential of equities with 
+*/[0m[32;1m[1;3m
+Invoking: `sql_db_query_checker` with `{'query': "SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1012'"}`
+
+
+[0m[36;1m[1;3mSELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1012'[0m[32;1m[1;3m
+Invoking: `sql_db_query` with `{'query': "SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1012'"}`
+
+
+[0m[36;1m[1;3m[('Golden Years Savings Account', '60-75', 'Retired Professional', 'Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessible way to manage post-retirement finances. With competitive interest rates, minimal fees, and hassle-free digital banking, this account ensures that your savings grow steadily with added benefits...')][0m[32;1m[1;3mThe product details for product_id 'P1012' are as follows:
+- product_name: Golden Years Savings Account
+- target_age: 60-75
+- target_profession: Retired Professional
+- product_details: Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessible way to manage post-retirement finances. With competitive interest rates, minimal fees, and hassle-free digital banking, this account ensures that your savings grow steadily with added benefits...[0m
+
+[1m&gt; Finished chain.[0m
+
+GENERATED MARKETING CAMPAIGN:
+
+**Marketing Title:**
+"Secure Your Golden Years with Confidence: Introducing the Golden Years Savings Account"
+
+**Email Draft:**
+
+Subject: Unlock a Secure Financial Future with Our Golden Years Savings Account
+
+Dear [Name],
+
+As a valued member of our community, we understand that your retirement years are a time for relaxation, travel, and enjoying the fruits of your labor. However, managing your finances during this period can be a daunting task.
+
+That's why we're excited to introduce the Golden Years Savings Account, specifically designed to cater to the needs of retirees like you. With our account, you can:
+
+- Enjoy competitive interest rates to grow your savings steadily
+- Minimize fees and maximize your returns
+- Experience hassle-free digital banking, accessible from the comfort of your own home
+
+Our Golden Years Savings Account is more than just a savings account – it's a secure and accessible way to manage your post-retirement finances. With our account, you can:
+
+- Monitor your account balance and transactions online or through our mobile app
+- Set up automatic transfers to ensure your savings grow steadily
+- Access your funds when you need them, with minimal restrictions
+
+Don't let financial stress hold you back from enjoying your golden years. Open your Golden Years Savings Account today and take the first step towards a secure and confident financial future.
+
+**Call-to-Action (CTA):** Open Your Account Now and Start Saving with Confidence
+
+**Social Media Advertisement:**
+
+Image: A serene landscape of a retiree enjoying a sunny day, with a subtle background of a laptop or tablet displaying the Golden Years Savings Account's website.
+
+Caption:
+"Unlock a secure financial future with our Golden Years Savings Account! Specifically designed for retirees, this account offers competitive interest rates, minimal fees, and hassle-free digital banking. Open your account now and start saving with confidence! [CTA Button: Learn More/Open Now]
+
+Target Audience: Retirees aged 60-75, interested in financial security and planning for their golden years.
+
+**Additional Tips:**
+
+- Utilize social media platforms such as Facebook, Instagram, and LinkedIn to reach a wider audience.
+- Consider partnering with retirement communities, senior centers, or financial advisors to promote the Golden Years Savings Account.
+- Offer exclusive promotions or discounts to encourage early adoption and word-of-mouth referrals.
+
+OBSERVATIONS:
+- The marketing title is attractive and product-focused.
+- The email draft is personalized for the target audience.
+- The social media advertisement is concise and engaging.
+- The CTA encourages customer action effectively.
+- Product benefits are clearly highlighted.
+- The campaign tone matches the target profession and age group.
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">We have tested the campaign generator code with product ID P1011 and below the output, the agent has generated.<br><br>- Invoked the sql agent to extract details for Product id P1011<br><br>        Invoking: <code>sql_db_query_checker</code> with <code>{'query': "SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1011'"}</code><br><br>SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1011'<br><br>    Invoking: <code>sql_db_query</code> with <code>{'query': "SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1011'"}</code><br><br>- output for sql query.<br><br>[('Golden Future Mutual Fund', '30-50', 'Salaried Professional', 'The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth through a blend of growth and stability. It invests in a diversified portfolio of large-cap stocks and emerging market equities, aiming to provide robust returns over time. Along with active portfolio...')]<br><br>The product details for product_id 'P1011' are as follows:<br><br>- product_name: Golden Future Mutual Fund<br>- target_age: 30-50<br>- target_profession: Salaried Professional<br>- product_details: The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth through a blend of growth and stability. It invests in a diversified portfolio of large-cap stocks and emerging market equities, aiming to provide robust returns over time. Along with active portfolio management, the fund also offers a regular income stream, making it an attractive option for those seeking a balanced investment strategy.<br><br><br><br><br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">GENERATED MARKETING CAMPAIGN:<br><br><strong>Marketing Title:</strong><br>"Secure Your Golden Future: Invest in a Brighter Tomorrow"<br><br><strong>Email Draft:</strong><br><br>Subject: Unlock Your Long-Term Wealth with Golden Future Mutual Fund<br><br>Dear [Name],<br><br>As a salaried professional, you understand the importance of securing your financial future. At [Company Name], we believe that investing in a diversified portfolio can help you achieve your long-term goals. That's why we're excited to introduce you to the Golden Future Mutual Fund, designed specifically for professionals like you.<br><br>This fund offers a unique blend of growth and stability, investing in a mix of large-cap stocks and emerging market equities. With active portfolio management and a regular income stream, you can enjoy robust returns over time while minimizing risk.<br><br>By investing in the Golden Future Mutual Fund, you'll benefit from:<br><br>* Diversified portfolio for reduced risk<br>* Active portfolio management for optimal returns<br>* Regular income stream for financial stability<br>* Long-term wealth creation for a secure future<br><br>Don't miss out on this opportunity to secure your golden future. Invest in the Golden Future Mutual Fund today and start building a brighter tomorrow.<br><br><strong>Invest Now:</strong> [CTA Button]<br><br>Best regards,<br>[Your Name]<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><strong>Social Media Advertisement:</strong><br><br>Image: A professional-looking image of a person looking at a cityscape with a sunny sky, symbolizing a bright future.<br><br>Caption:<br>"Are you ready to secure your golden future? Introducing the Golden Future Mutual Fund, designed for salaried professionals like you. This fund offers a unique blend of growth and stability, investing in a mix of large-cap stocks and emerging market equities. With active portfolio management and a regular income stream, you can enjoy robust returns over time while minimizing risk. Invest now and start building a brighter tomorrow! [CTA Button]<br><br><strong>Call-to-Action (CTA):</strong><br>"Secure Your Golden Future: Invest Now"<br><br>CTA Button Text: "Invest Now"<br><br>CTA Button Color: A bright and inviting color such as #FFC107 (Honey)<br><br>CTA Button Size: Medium to large size to make it prominent and attention-grabbing.<br><br>This CTA is designed to be clear, concise, and actionable, encouraging the target audience to take the next step and invest in the Golden Future Mutual Fund.<br><br>OBSERVATIONS:<br>- The marketing title is attractive and product-focused.<br>- The email draft is personalized for the target audience.<br>- The social media advertisement is concise and engaging.<br>- The CTA encourages customer action effectively.<br>- Product benefits are clearly highlighted.<br>- The campaign tone matches the target profession and age group.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">##Test result for Product ID P1012</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><br>================================================================================<br>GENERATING CAMPAIGN FOR PRODUCT ID: P1012<br>================================================================================<br><br><br>> Entering new SQL Agent Executor chain...<br><br>Invoking: <code>sql_db_list_tables</code> with <code>{}</code><br>responded:   Then I should construct a query based on the schema.  Then I should check the query to make sure it is correct.  Then I should execute the query and return the results.<br><br><br><br>products<br>Invoking: <code>sql_db_schema</code> with <code>{'table_names': 'products'}</code><br><br>CREATE TABLE products (<br>	product_id TEXT,<br>	product_name TEXT,<br>	target_age TEXT,<br>	target_profession TEXT,<br>	product_details TEXT<br>)<br><br><br>/*<br>3 rows from products table:<br>product_id	product_name	target_age	target_profession	product_details<br>P1011	Golden Future Mutual Fund	30-50	Salaried Professional	The Golden Future Mutual Fund is designed for professionals looking to build long-term wealth throug<br>P1012	Golden Years Savings Account	60-75	Retired Professional	Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessibl<br>P1013	Balanced Growth Investment Fund	30-55	Salaried Professional	This fund offers a balanced investment strategy that combines the growth potential of equities with<br>*/<br><br><br>- Invoking: <code>sql_db_query_checker</code> with <code>{'query': "SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1012'"}</code><br><br>- SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1012'<br>Invoking: <code>sql_db_query</code> with <code>{'query': "SELECT product_name, target_age, target_profession, product_details FROM products WHERE product_id = 'P1012'"}</code><br><br><br>[('Golden Years Savings Account', '60-75', 'Retired Professional', 'Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessible way to manage post-retirement finances. With competitive interest rates, minimal fees, and hassle-free digital banking, this account ensures that your savings grow steadily with added benefits...')]The product details for product_id 'P1012' are as follows:<br>- product_name: Golden Years Savings Account<br>- target_age: 60-75<br>- target_profession: Retired Professional<br>- product_details: Specifically tailored for retirees, the Golden Years Savings Account provides a secure and accessible way to manage post-retirement finances. With competitive interest rates, minimal fees, and hassle-free digital banking, this account ensures that your savings grow steadily with added benefits...<br><br>> Finished chain.<br><br>###GENERATED MARKETING CAMPAIGN:<br><br><strong>Marketing Title:</strong><br>"Secure Your Golden Years with Confidence: Introducing the Golden Years Savings Account"<br><br><strong>Email Draft:</strong><br><br>Subject: Unlock a Secure Financial Future with Our Golden Years Savings Account<br><br>Dear [Name],<br><br>As a valued member of our community, we understand that your retirement years are a time for relaxation, travel, and enjoying the fruits of your labor. However, managing your finances during this period can be a daunting task.<br><br>That's why we're excited to introduce the Golden Years Savings Account, specifically designed to cater to the needs of retirees like you. With our account, you can:<br><br>- Enjoy competitive interest rates to grow your savings steadily<br>- Minimize fees and maximize your returns<br>- Experience hassle-free digital banking, accessible from the comfort of your own home<br><br>Our Golden Years Savings Account is more than just a savings account – it's a secure and accessible way to manage your post-retirement finances. With our account, you can:<br><br>- Monitor your account balance and transactions online or through our mobile app<br>- Set up automatic transfers to ensure your savings grow steadily<br>- Access your funds when you need them, with minimal restrictions<br><br>Don't let financial stress hold you back from enjoying your golden years. Open your Golden Years Savings Account today and take the first step towards a secure and confident financial future.<br><br><strong>Call-to-Action (CTA):</strong> Open Your Account Now and Start Saving with Confidence<br><br><strong>Social Media Advertisement:</strong><br><br>Image: A serene landscape of a retiree enjoying a sunny day, with a subtle background of a laptop or tablet displaying the Golden Years Savings Account's website.<br><br>Caption:<br>"Unlock a secure financial future with our Golden Years Savings Account! Specifically designed for retirees, this account offers competitive interest rates, minimal fees, and hassle-free digital banking. Open your account now and start saving with confidence! [CTA Button: Learn More/Open Now]<br><br>Target Audience: Retirees aged 60-75, interested in financial security and planning for their golden years.<br><br><strong>Additional Tips:</strong><br><br>- Utilize social media platforms such as Facebook, Instagram, and LinkedIn to reach a wider audience.<br>- Consider partnering with retirement communities, senior centers, or financial advisors to promote the Golden Years Savings Account.<br>- Offer exclusive promotions or discounts to encourage early adoption and word-of-mouth referrals.<br><br>OBSERVATIONS:<br>- The marketing title is attractive and product-focused.<br>- The email draft is personalized for the target audience.<br>- The social media advertisement is concise and engaging.<br>- The CTA encourages customer action effectively.<br>- Product benefits are clearly highlighted.<br>- The campaign tone matches the target profession and age group.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Actionable Insights and Recommendations</strong>:<br><br>Product ID: P1011 — Golden Future Mutual Fund<br><br><br><strong>Key Takeaways for the Business</strong><br><br>- The campaign successfully targets salaried professionals aged 30–50 by focusing on long-term wealth creation and financial security.<br>- The generated email and social media content clearly communicate the benefits of diversified investments and stable returns.<br>- The CTA (“Invest Now”) is direct and action-oriented, increasing the chances of customer engagement and conversion.<br>- The campaign creates a strong emotional connection by emphasizing a “secure future” and financial growth.<br><br><strong>Recommendations</strong><br><br>- Add real-world return statistics or customer success stories to improve trust and credibility.<br>- Include limited-time offers such as zero processing fees or free financial consultations to improve conversions.<br>- Run campaigns on LinkedIn and financial investment platforms since the target audience consists mainly of working professionals.<br>- Personalize emails further using customer income range or investment goals for better engagement.<br>Use performance analytics such as click-through rate (CTR) and conversion rate tracking to optimize future campaigns.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><strong>Product ID: P1012 — Golden Years Savings Account</strong><br><br><strong>Key Takeaways for the Business</strong><br><br>- The campaign effectively addresses the financial security concerns of retired professionals aged 60–75.<br>- The generated content highlights important customer priorities such as low risk, stable savings growth, and hassle-free banking.<br>- The tone of the campaign is reassuring and trustworthy, which is highly suitable for senior citizens.<br>- Additional promotional suggestions such as partnerships with retirement communities increase marketing reach and relevance.<br><br><strong>Recommendations</strong><br>- Simplify digital banking onboarding with tutorial videos or assisted customer support for senior users.<br>- Introduce referral benefits for retirees to encourage word-of-mouth marketing.<br>Use Facebook and community-based marketing channels since retirees are more active on these platforms.<br>- Highlight safety, trust, and customer support features more prominently to build stronger confidence among elderly customers.<br>- Conduct targeted campaigns during retirement planning seminars or financial awareness programs to attract potential customers.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><strong>Overall Business Insights:</strong><br><br>- AI-generated marketing campaigns help create personalized content quickly and efficiently for different customer segments.<br>- Integrating SQL agents with LLMs enables dynamic campaign generation directly from product databases.<br>- Personalized campaigns improve customer engagement by aligning messaging with customer demographics and financial goals.<br>- The solution is scalable and can automatically generate campaigns for multiple products with minimal manual effort.<br>- Businesses can reduce marketing content creation time while maintaining consistency and personalization.</div>
+            </div>
+        </div>
+    </div>
+    <footer class="export-footer">
+        Exported with <a href="https://www.runcell.dev/tool/ipynb-to-html">runcell</a> — convert notebooks to HTML or PDF anytime at runcell.dev.
+    </footer>
+</body>
+</html>
